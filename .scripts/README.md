@@ -8,7 +8,8 @@
 - 아이디어 분석 JSON 초기화·근거 묶음 동결·상태 검증: [`bin/idea_analysis.py`](bin/idea_analysis.py)
 - 정본 논문/개념/승인 아이디어의 Graphify 시작·완료·실패 추적: [`bin/graphify_sync.py`](bin/graphify_sync.py)
 - `graphify_sync.py begin` 뒤 Graphify 스킬로 `--update`를 수행해야 문서 의미 추출까지 된다. 성공은 `complete`, 실패는 재시도 가능한 `fail`/`pending`으로 기록한다. `status`로 추적 상태를 본다.
-- Graphify는 `.graphifyignore`에서 개념 후보, 독립 비평 초안, 동결 packet, 미결 analysis JSON, 위키 작업 기록 `wiki-log.md`를 제외한다.
+- Graphify는 `.graphifyignore`에서 개념 후보, 독립 비평 초안, 동결 packet, 미결 analysis JSON, 위키 작업 기록 `wiki-log.md`, 외부에서 가져온 `200-ARIS/`, 빌드된 WebUI `100-views/webui/`를 제외한다.
+- `.gitignore`가 커밋에서 뺀 리뷰·트리아지·개념·트렌드·사고실험·아이디어 폴더는 `.graphifyignore`의 `!` 규칙으로 그래프에 다시 포함한다. `.gitignore`에 위키 폴더를 더하면 여기에도 `!` 규칙을 더한다. 논문 JSON은 그래프 노드를 만들지 않으므로 논문 내용은 리뷰 본문에서 읽는다.
 - 대기 상태 점검: `python3 .scripts/bin/graphify_sync.py status`. 상태 원장은 `graphify-out/sync-state.json`이며, 미완료 항목은 같은 Graphify 업데이트를 재실행해 `complete` 처리한다.
 - 연구 단계별 다음 스킬 라우팅: [`bin/research_workflow.py`](bin/research_workflow.py)
 - 구조·라우팅·JSON 스모크 검사: [`bin/verify_harness.py`](bin/verify_harness.py)

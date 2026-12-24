@@ -85,6 +85,24 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(self.run_wiki("index")[0], 0)
         self.assertEqual((self.root / "wiki-index.md").read_text(encoding="utf-8"), index)
 
+    def test_ignored_pages_are_listed_only_while_the_index_is_ignored(self):
+        rules = "02-Concepts/*\n*.local.md\n"
+        self.put(".gitignore", rules)
+        self.put("02-Concepts/private.md", "# Private page\n")
+        self.put("02-Concepts/settings.local.md", "# Local settings\n")
+        index = self.root / "wiki-index.md"
+        self.assertEqual(self.run_wiki("index")[0], 0)
+        self.assertNotIn("Private page", index.read_text(encoding="utf-8"))
+        self.put(".gitignore", rules + "/wiki-index.md\n")
+        self.assertEqual(self.run_wiki("index", "--check")[0], 1)
+        self.assertEqual(self.run_wiki("index")[0], 0)
+        text = index.read_text(encoding="utf-8")
+        self.assertIn("- [Private page](02-Concepts/private.md)", text)
+        self.assertNotIn("Local settings", text)
+        subprocess.run(["git", "-C", str(self.root), "add", "-f", "wiki-index.md"], check=True, capture_output=True)
+        self.assertEqual(self.run_wiki("index")[0], 0)
+        self.assertNotIn("Private page", index.read_text(encoding="utf-8"))
+
     def test_review_callout_tldr_is_index_summary(self):
         self.put("01-Papers/reviews/other/example.md",
                  "# Example\n\n> [!abstract] TL;DR\n> 실제 요약입니다.\n\n본문입니다.\n")

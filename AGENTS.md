@@ -59,7 +59,7 @@ Windows에서는 `py -3 .scripts/bin/onboarding_check.py --create-dirs`를 사�
 이 저장소는 에이전트가 유지하는 위키로 운영한다. 세 층을 구분한다.
 
 - **원본**: `01-Papers/pdfs/`의 PDF와 `99-Attachments/`의 첨부. 읽기만 하고 수정하지 않는다.
-- **위키 페이지**: `01-Papers/reviews/{category}/`, `01-Papers/triage/`, `02-Concepts/`, `03-Trends/daily/`, `05-Ideas/thought-experiments/`, `04-Projects/thought-experiment-runs/{slug}/`의 `results.md`·`critique.md`·`manifest.md`. 범위의 정본은 `.scripts/bin/wiki.py`의 `PAGE_SCOPE`이고 Git이 보는 파일만 포함한다(`README.md`, 템플릿 제외).
+- **위키 페이지**: `01-Papers/reviews/{category}/`, `01-Papers/triage/`, `02-Concepts/`, `03-Trends/daily/`, `05-Ideas/thought-experiments/`, `04-Projects/thought-experiment-runs/{slug}/`의 `results.md`·`critique.md`·`manifest.md`. 범위의 정본은 `.scripts/bin/wiki.py`의 `PAGE_SCOPE`이다(`README.md`, 템플릿, `*.local.md` 제외). Git에서 제외된 페이지는 `wiki-index.md`도 Git에서 제외된 경우에만 목록에 넣는다(이 저장소의 기본 설정).
 - **규칙**: 이 `AGENTS.md`, `.agents/skills/`, `90-Templates/`.
 
 작업 규칙:

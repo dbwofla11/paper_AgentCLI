@@ -213,6 +213,8 @@ def verify() -> int:
     for excluded in ("concept-candidates/", "critique-method.md", "analysis.json", "evidence-bundle-v*.json"):
         if excluded not in ignore:
             return fail(f"Graphify does not exclude transient research artifact {excluded}")
+    if "!/01-Papers/reviews/**" not in ignore.splitlines():
+        return fail("Graphify does not re-include the Git-ignored paper reviews")
     records = sorted((ROOT / "01-Papers/library").glob("*.json"))
     if records:
         validation = subprocess.run(

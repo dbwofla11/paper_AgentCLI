@@ -6,6 +6,9 @@ Commands:
   log --op OP --title TEXT   append one entry to wiki-log.md
   lint [--json]              report broken links, stale index, orphans, missing titles
 
+Git-ignored pages are listed only while wiki-index.md is Git-ignored too, so a
+committed index never exposes them.
+
 The index header links only the 01-Papers list files that exist. Sections in
 ORPHAN_EXEMPT (Trends: a chronological digest series reached through
 wiki-index.md) are not reported as orphan-page.
@@ -33,7 +36,7 @@ from datetime import date
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-from harness_common import git_visible_files
+from harness_common import git_ignores, git_visible_files
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX_NAME = "wiki-index.md"
@@ -74,7 +77,7 @@ class UsageError(ValueError):
 # ---------------------------------------------------------------- page scope
 
 def _excluded(name: str) -> bool:
-    return name == "README.md" or name == ".gitkeep" or "template" in name.casefold()
+    return name in ("README.md", ".gitkeep") or name.endswith(".local.md") or "template" in name.casefold()
 
 
 def _matches(relative: str, pattern: str) -> bool:
@@ -83,10 +86,13 @@ def _matches(relative: str, pattern: str) -> bool:
 
 
 def scoped_pages(root: Path | None = None) -> dict[str, list[str]]:
-    """Return section -> sorted repo-relative page paths (Git-visible files only)."""
+    """Return section -> sorted repo-relative page paths.
+
+    Git-ignored pages count only while the index itself is Git-ignored.
+    """
     root = ROOT if root is None else root
     listing = git_visible_files(root, GIT_ERROR)
-    if listing is None:
+    if listing is None or git_ignores(root, INDEX_NAME):
         candidates = {path.relative_to(root).as_posix()
                       for _, patterns in PAGE_SCOPE for pattern in patterns for path in root.glob(pattern)}
     else:

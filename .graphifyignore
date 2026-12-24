@@ -1,3 +1,12 @@
+# `.gitignore` keeps personal research out of commits, but the graph must still read it.
+# These `!` rules come first: the last matching rule wins, so the exclusions below still apply.
+# Paper JSON is not listed: Graphify extracts only config-style JSON, so the review text carries each paper.
+!/01-Papers/reviews/**
+!/01-Papers/triage/
+!/02-Concepts/*
+!/03-Trends/daily/*
+!/04-Projects/thought-experiment-runs/*
+!/05-Ideas/*
 # Independent critic drafts and frozen source packets are audit artifacts, not graph knowledge.
 00-Inbox/concept-candidates/
 # WebUI paper-discovery cache (daily candidates, search sessions): local, not knowledge.
@@ -5,11 +14,15 @@
 04-Projects/thought-experiment-runs/**/critique-method.md
 04-Projects/thought-experiment-runs/**/critique-repro.md
 04-Projects/thought-experiment-runs/**/critique-novelty.md
+04-Projects/thought-experiment-runs/**/critique-*-round*.md
 04-Projects/thought-experiment-runs/**/analysis.json
 04-Projects/thought-experiment-runs/**/evidence-bundle-v*.json
 *.local.md
 .omp/
 # Append-only wiki operation log: operational history, not knowledge.
 wiki-log.md
+# Vendored ARIS upstream and the built WebUI bundle drown out paper queries; the WebUI source stays in .scripts/webui/.
+200-ARIS/
+100-views/webui/
 # Review method figures (diagram-design HTML/SVG) are rendered views; the review text is canonical.
 01-Papers/reviews/**/figures/

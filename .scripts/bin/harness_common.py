@@ -108,6 +108,20 @@ def resolve_model(value: str | None, root: Path = ROOT) -> str | None:
     return value
 
 
+def _git_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["LC_ALL"] = "C"
+    for name in ("LANGUAGE", "GIT_DIR", "GIT_WORK_TREE"):
+        env.pop(name, None)
+    return env
+
+
+def git_ignores(root: Path, relative: str) -> bool:
+    """Return whether Git ignores the path; it need not exist, and a tracked path is never ignored."""
+    return subprocess.run(["git", "-C", str(root), "check-ignore", "-q", "--", relative],
+                          capture_output=True, check=False, env=_git_env()).returncode == 0
+
+
 def git_visible_files(root: Path, error_message: str = "Git 제외 규칙을 확인하지 못했습니다") -> list[Path] | None:
     """Return tracked plus untracked non-ignored paths, or None outside a Git checkout.
 
@@ -118,10 +132,7 @@ def git_visible_files(root: Path, error_message: str = "Git 제외 규칙을 확
     resolved_root = root.resolve()
     has_git_marker = any(os.path.lexists(directory / ".git")
                          for directory in (resolved_root, *resolved_root.parents))
-    git_env = os.environ.copy()
-    git_env["LC_ALL"] = "C"
-    for name in ("LANGUAGE", "GIT_DIR", "GIT_WORK_TREE"):
-        git_env.pop(name, None)
+    git_env = _git_env()
     try:
         context = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "--is-inside-work-tree"],
